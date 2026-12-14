@@ -1,0 +1,5 @@
+resource_id,service,resource_type,region,status,monthly_cost_estimate,avg_cpu_utilization_pct,avg_memory_utilization_pct,storage_allocated_gb,storage_used_gb,last_activity_date,recommendation_hint
+i-001,Amazon EC2,EC2 Instance,ap-south-1,running,3000,5,12,50,20,2026-10-01,Review low CPU utilisation
+vol-001,Amazon EBS,EBS Volume,ap-south-1,available,450,,,100,,2026-09-15,Check unattached volume
+db-001,Amazon RDS,RDS Instance,ap-south-1,available,2500,3,10,500,80,2026-09-20,Review database activity
+vol-002,Amazon EBS,EBS Volume,ap-south-1,in-use,800,,,1000,100,2026-10-04,Review oversized storage

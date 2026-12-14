@@ -1,0 +1,38 @@
+
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+
+data/raw/*
+!data/raw/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
+
+.DS_Store
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Editor files
+.vscode/
+.DS_Store
+
+# Uploaded billing data
+data/raw/*
+!data/raw/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
