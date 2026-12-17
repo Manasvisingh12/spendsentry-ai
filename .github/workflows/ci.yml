@@ -1,0 +1,60 @@
+
+name: SpendSentry CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: spendsentry
+          POSTGRES_PASSWORD: spendsentry_test
+          POSTGRES_DB: spendsentry_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U spendsentry -d spendsentry_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql+psycopg://spendsentry:spendsentry_test@localhost:5432/spendsentry_test
+      APP_ENV: test
+      OPENAI_API_KEY: ""
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff
+
+      - name: Lint
+        run: ruff check backend
+
+      - name: Run database migrations
+        run: PYTHONPATH=backend alembic upgrade head
+
+      - name: Run tests
+        run: PYTHONPATH=backend pytest -q
+
+      - name: Build Docker image
+        run: docker build -t spendsentry-ai:ci .
